@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Register</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<header>
+		<h1>Event Registration</h1>
+		<nav>
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="events&activities.html">Events</a></li>
+				<li><a href="schedule.html">Schedule</a></li>
+				<li><a href="register.html">Register</a></li>
+				<li><a href="gallery.html">Gallery</a></li>
+				<li><a href="contact.html">Contact & FAQs</a></li>
+			</ul>
+		</nav>
+	</header>
+	<main>
+		<section class="register">
+			<h2>Register for an Event</h2>
+			<form id="registrationForm">
+				<label for="name">Name:</label>
+				<input type="text" id="name" name="name" required>
+				<label for="email">Email:</label>
+				<input type="email" id="email" name="email" required>
+				<label for="event">Select Event:</label>
+				<select id="event" name="event" required>
+					<option value="Quiz Competition">Quiz Competition</option>
+					<option value="Debate">Debate</option>
+					<option value="Sports">Sports</option>
+					<option value="Hackathon">Hackathon</option>
+				</select>
+				<button type="submit">Register</button>
+			</form>
+			<div id="formMessage"></div>
+		</section>
+	</main>
+	<script>
+		document.getElementById('registrationForm').addEventListener('submit', function(e) {
+			e.preventDefault();
+			document.getElementById('formMessage').innerHTML = '<p class="success">Thank you for registering! We have received your details.</p>';
+			this.reset();
+		});
+	</script>
+</body>
+	<script src="script.js"></script>
+</html>
